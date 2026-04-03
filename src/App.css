@@ -1,0 +1,518 @@
+/* ─── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f7fb;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ─── App Shell ──────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, #6c3ce1 0%, #4a90d9 100%);
+  color: white;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon { font-size: 2rem; }
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo p { font-size: 0.75rem; opacity: 0.85; }
+
+/* ─── Tabs ───────────────────────────────────────────────────── */
+.tabs { display: flex; gap: 8px; }
+
+.tab {
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab:hover { background: rgba(255,255,255,0.25); }
+
+.tab.active {
+  background: white;
+  color: #6c3ce1;
+  border-color: white;
+}
+
+.tab-badge {
+  background: #ff4e4e;
+  color: white;
+  border-radius: 12px;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ─── Main Content ───────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+.app-footer {
+  background: #1a1a2e;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 0.78rem;
+}
+
+/* ─── Gift Finder ────────────────────────────────────────────── */
+.gift-finder { display: flex; flex-direction: column; gap: 28px; }
+
+.finder-header h2 { font-size: 1.7rem; font-weight: 700; color: #1a1a2e; }
+.finder-header p { color: #555; margin-top: 6px; }
+
+/* ─── Criteria Form ──────────────────────────────────────────── */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field input,
+.field select {
+  padding: 10px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fafafa;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus { border-color: #6c3ce1; background: white; }
+
+/* ─── Interests ──────────────────────────────────────────────── */
+.interests-section {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.interests-section > label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+.optional { font-weight: 400; text-transform: none; color: #888; }
+
+.interests-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interest-tag {
+  padding: 6px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  background: #f5f7fb;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #555;
+  text-transform: capitalize;
+}
+
+.interest-tag:hover { border-color: #6c3ce1; color: #6c3ce1; }
+
+.interest-tag.selected {
+  background: #6c3ce1;
+  border-color: #6c3ce1;
+  color: white;
+}
+
+/* ─── Action Buttons ─────────────────────────────────────────── */
+.actions { display: flex; gap: 12px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6c3ce1, #4a90d9);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  background: white;
+  color: #6c3ce1;
+  border: 1.5px solid #6c3ce1;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover { background: #f0ebff; }
+
+/* ─── Results ────────────────────────────────────────────────── */
+.results-section { display: flex; flex-direction: column; gap: 20px; }
+
+.results-section h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ─── Gift Card ──────────────────────────────────────────────── */
+.gift-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  display: flex;
+  gap: 16px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 1.5px solid transparent;
+}
+
+.gift-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108,60,225,0.12);
+  border-color: #e0d7ff;
+}
+
+.gift-emoji { font-size: 2.8rem; flex-shrink: 0; }
+
+.gift-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+.gift-info h4 { font-size: 0.98rem; font-weight: 700; color: #1a1a2e; }
+
+.gift-desc { font-size: 0.82rem; color: #666; line-height: 1.4; }
+
+.gift-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+.tag {
+  background: #f0ebff;
+  color: #6c3ce1;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.gift-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 120px;
+}
+
+.gift-price { font-size: 1.3rem; font-weight: 800; color: #1a1a2e; }
+
+.star-rating { font-size: 1rem; }
+.star { color: #ddd; }
+.star.filled { color: #f5a623; }
+
+.gift-commission {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: #f0fdf4;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #bbf7d0;
+}
+
+.commission-label { font-size: 0.65rem; color: #16a34a; font-weight: 600; text-transform: uppercase; }
+.commission-value { font-size: 1rem; font-weight: 800; color: #16a34a; }
+.commission-rate { font-size: 0.7rem; color: #4ade80; }
+
+.affiliate-badge {
+  font-size: 0.68rem;
+  color: #888;
+  text-align: right;
+  max-width: 120px;
+}
+
+.btn-buy {
+  display: inline-block;
+  background: linear-gradient(135deg, #6c3ce1, #4a90d9);
+  color: white;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn-buy:hover { opacity: 0.85; }
+
+/* ─── Commission Breakdown ───────────────────────────────────── */
+.commission-breakdown { display: flex; flex-direction: column; gap: 32px; }
+
+.breakdown-header h2 { font-size: 1.7rem; font-weight: 700; }
+.breakdown-header p { color: #555; margin-top: 6px; }
+
+.breakdown-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.recommended-title { color: #6c3ce1; }
+
+.total-badge {
+  background: #6c3ce1;
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ─── Table ──────────────────────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+
+.commission-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.commission-table th {
+  background: #f5f7fb;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555;
+  border-bottom: 2px solid #e8e8e8;
+  white-space: nowrap;
+}
+
+.commission-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.commission-table tr:last-child td { border-bottom: none; }
+.commission-table tr:hover td { background: #fafbff; }
+
+.commission-table td.num { text-align: right; white-space: nowrap; }
+.commission-table td.rate { color: #6c3ce1; font-weight: 600; }
+.commission-table td.commission { color: #16a34a; font-weight: 700; }
+.commission-table td.total { font-size: 1rem; }
+
+.product-emoji { margin-right: 8px; }
+
+.category-pill {
+  background: #f0ebff;
+  color: #6c3ce1;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.program-name { font-size: 0.82rem; color: #444; }
+
+.rec-badge {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.recommended-row td { background: #f0fdf4 !important; }
+.highlighted-row td { background: #f0fdf4; }
+
+.totals-row td {
+  background: #f5f7fb !important;
+  font-weight: 600;
+  border-top: 2px solid #e8e8e8;
+}
+
+/* ─── Program Cards ──────────────────────────────────────────── */
+.program-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.program-card {
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.program-card-header {
+  background: linear-gradient(135deg, #6c3ce1, #4a90d9);
+  padding: 12px 16px;
+}
+
+.program-card-name { color: white; font-weight: 700; font-size: 0.9rem; }
+
+.program-card-stats {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat.highlight { background: #f0fdf4; padding: 4px 8px; border-radius: 6px; }
+
+.stat-label { font-size: 0.78rem; color: #666; }
+.stat-value { font-size: 0.9rem; font-weight: 700; color: #1a1a2e; }
+.stat-value.green { color: #16a34a; }
+.stat-value.rates {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #777;
+  text-align: right;
+  max-width: 180px;
+  line-height: 1.4;
+}
+
+.stat.small { align-items: flex-start; flex-direction: column; gap: 2px; }
+
+/* ─── Grand Total Bar ────────────────────────────────────────── */
+.grand-total-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 2px solid #6c3ce1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.grand-total-item {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid #e0d7ff;
+  background: #f9f7ff;
+}
+
+.grand-total-item:last-child { border-right: none; }
+.grand-total-item.highlight { background: #f0fdf4; }
+
+.grand-total-item span { font-size: 0.78rem; color: #666; }
+.grand-total-item strong { font-size: 1.2rem; color: #1a1a2e; }
+.grand-total-item strong.green { color: #16a34a; }
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .gift-card { flex-direction: column; }
+  .gift-meta { align-items: flex-start; }
+  .gifts-grid { grid-template-columns: 1fr; }
+  .app-main { padding: 20px 16px; }
+}
