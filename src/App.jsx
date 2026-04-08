@@ -1,6 +1,7 @@
 import { useState } from "react";
 import GiftFinder from "./components/GiftFinder";
 import CommissionBreakdown from "./components/CommissionBreakdown";
+import EmailAssistant from "./components/EmailAssistant";
 import "./App.css";
 
 export default function App() {
@@ -34,6 +35,12 @@ export default function App() {
                 <span className="tab-badge">{recommendedGifts.length}</span>
               )}
             </button>
+            <button
+              className={`tab ${activeTab === "email" ? "active" : ""}`}
+              onClick={() => setActiveTab("email")}
+            >
+              📧 Email Assistant
+            </button>
           </nav>
         </div>
       </header>
@@ -45,6 +52,7 @@ export default function App() {
         {activeTab === "commissions" && (
           <CommissionBreakdown recommendedGifts={recommendedGifts} />
         )}
+        {activeTab === "email" && <EmailAssistant />}
       </main>
 
       <footer className="app-footer">
